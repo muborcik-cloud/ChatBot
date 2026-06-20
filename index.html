@@ -1,7 +1,77 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatBot Мубориза</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#111;
+    color:white;
+    margin:0;
+    padding:20px;
+}
+#chat{
+    height:400px;
+    overflow:auto;
+    border:1px solid #444;
+    padding:10px;
+    margin-bottom:10px;
+}
+input{
+    width:70%;
+    padding:10px;
+}
+button{
+    padding:10px;
+}
+.bot{
+    color:#00ff99;
+}
+.user{
+    color:#66ccff;
+}
+</style>
+</head>
 <body>
-<h1>Привет! Это мой первый сайт.</h1>
-<p>Создатель: Мубориз</p>
+
+<h1>🤖 ChatBot Мубориза</h1>
+
+<div id="chat">
+<div class="bot">Привет! Я чат-бот Мубориза. Задай вопрос.</div>
+</div>
+
+<input id="msg" placeholder="Напиши вопрос...">
+<button onclick="send()">Отправить</button>
+
+<script>
+function send(){
+    let input=document.getElementById("msg");
+    let text=input.value.toLowerCase();
+    let chat=document.getElementById("chat");
+
+    chat.innerHTML += `<div class="user">Вы: ${input.value}</div>`;
+
+    let answer="Я пока не знаю ответа на этот вопрос.";
+
+    if(text.includes("босс"))
+        answer="Мой создатель и босс — Мубориз.";
+
+    if(text.includes("номер"))
+        answer="Номер моего создателя: 992 011 900 303";
+
+    if(text.includes("кто ты"))
+        answer="Я ChatBot, созданный Муборизом.";
+
+    if(text.includes("сайт"))
+        answer="Я могу помогать с вопросами о сайте.";
+
+    chat.innerHTML += `<div class="bot">🤖 ${answer}</div>`;
+    chat.scrollTop=chat.scrollHeight;
+    input.value="";
+}
+</script>
+
 </body>
 </html>
